@@ -1,5 +1,13 @@
 # Home Infrastructure as Code
 
+> [!IMPORTANT]
+> **このリポジトリの Terraform と Ansible は、もう使っていません（2026-12）。**
+> k3s クラスタ（Proxmox の VM 4 台と k3s 本体）と nginx の LXC は [home-infra-mamela](https://github.com/ieyoukan/home-infra-mamela) に移行し、[Mamela](https://github.com/ieyoukan/mamela) で管理しています（宣言を main に push すると mamelacd が plan・承認・apply する）。ほかのゲストも順に home-infra-mamela に移します。
+> クラスタの中のアプリは、これまでどおり [home-manifests](https://github.com/ieyoukan/home-manifests)（Argo CD）で管理しています。
+>
+> - `terraform apply` / `destroy` や Ansible のプレイブック（`playbook-k3s-setup.yml` など）を、今のノードに対して実行しないでください。k3s の版（今は Mamela が上げている）や、kubectl などのリンクを古い状態に戻してしまいます。
+> - 下の内容は、移行前の構成の記録として残しています。
+
 Terraform + Ansible + ArgoCD + GitHub Actions で自宅 K3s クラスタを完全自動化するリポジトリです。
 
 ## 🎯 アーキテクチャ
